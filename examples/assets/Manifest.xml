@@ -1,0 +1,12 @@
+<Manifest version="1.0.0.1" items_number="10">
+  <File name="arrival.wav" md5="307dba31f04e83fa51607a2294f88e79"/>
+  <File name="control.ui" md5="250c57e1f28a2c34f7a1e12c81b32e1b"/>
+  <File name="crystal.3dmsh" md5="6ebe9e4fa0615db24487ff0d2d2678c2"/>
+  <File name="glow.xml" md5="eeab509e81eb5ed350eb8d48a4be799a"/>
+  <File name="orbit.ssae" md5="8bac390def0b011df26fd60b1c1403e0"/>
+  <File name="preview.actor" md5="22975591c84c2045195d817d0c935346"/>
+  <File name="preview.lua" md5="5722cc4c6522ba72fd08f9bfa59e2dca"/>
+  <File name="preview.scene" md5="9a959873590f8b211bb7a5bc5c41b360"/>
+  <File name="spark.spr" md5="10f796c2fa6cf49a1d47cabd4442f3b4"/>
+  <File name="spark.tga" md5="5472335b6de139fa96331b28593ca3bb"/>
+</Manifest>

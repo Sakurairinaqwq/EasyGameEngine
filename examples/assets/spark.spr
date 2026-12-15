@@ -1,0 +1,3 @@
+<Root>
+  <F2DSprite name="spark" texture="spark.tga" offsetx="0" offsety="0" uvl="0" uvt="0" uvr="1" uvb="1" sizex="48" sizey="48" original_sizex="48" original_sizey="48" />
+</Root>

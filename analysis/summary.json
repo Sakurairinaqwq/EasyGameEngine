@@ -1,0 +1,54 @@
+{
+  "architecture": "EM_ARM",
+  "bits": 32,
+  "by_owner": {
+    "CS2": {
+      "FUNC": 4841,
+      "OBJECT": 1025
+    },
+    "EGE": {
+      "FUNC": 21714,
+      "OBJECT": 3862
+    },
+    "EGEFramework": {
+      "FUNC": 8636,
+      "OBJECT": 1653
+    },
+    "EGEGameKit": {
+      "FUNC": 635,
+      "OBJECT": 65
+    },
+    "JNI": {
+      "FUNC": 56
+    },
+    "cs2server": {
+      "FUNC": 2741,
+      "OBJECT": 811
+    },
+    "other": {
+      "FUNC": 4381,
+      "NOTYPE": 3,
+      "OBJECT": 1034
+    }
+  },
+  "byte_length": 15453740,
+  "defined": 51457,
+  "dynamic_entries": 51816,
+  "engine_records": 36565,
+  "flags": "0x5000000",
+  "has_debug_info": false,
+  "has_symtab": false,
+  "needed": [
+    "libm.so",
+    "libOpenSLES.so",
+    "libEGL.so",
+    "libGLESv2.so",
+    "libdl.so",
+    "libandroid.so",
+    "liblog.so",
+    "libc.so"
+  ],
+  "sha256": "18b49eb4b87bb85070be0a8262e8038329874b51147a922e58d6615aeb988ae4",
+  "undecoded": 0,
+  "undefined_named": 358
+}

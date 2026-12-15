@@ -1,0 +1,4 @@
+# Only for optional, offline-of-the-runtime ELF analysis and ARM comparisons.
+pyelftools==0.33
+capstone==5.0.9
+unicorn==2.1.4

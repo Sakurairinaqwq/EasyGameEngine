@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpriteStudioAnimePack>
+  <settings><fps>30</fps><frameCount>120</frameCount></settings>
+  <Model><partList>
+    <value><name>pivot</name><parentIndex>-1</parentIndex></value>
+    <value><name>satellite</name><parentIndex>0</parentIndex></value>
+  </partList></Model>
+  <animeList><anime><name>orbit</name><partAnimes>
+    <partAnime><partName>pivot</partName><attributes>
+      <attribute tag="ROTZ"><key time="0" ipType="linear"><value>0</value></key><key time="120"><value>360</value></key></attribute>
+    </attributes></partAnime>
+    <partAnime><partName>satellite</partName><attributes>
+      <attribute tag="CELL"><key time="0"><value><name>spark</name></value></key></attribute>
+      <attribute tag="POSX"><key time="0"><value>179</value></key></attribute>
+      <attribute tag="ALPH"><key time="0" ipType="si_io"><value>1</value></key><key time="60" ipType="si_io"><value>0.45</value></key><key time="120"><value>1</value></key></attribute>
+    </attributes></partAnime>
+  </partAnimes></anime></animeList>
+</SpriteStudioAnimePack>

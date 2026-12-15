@@ -1,0 +1,7 @@
+<Root><PFX duration="-1" name="glow">
+  <Emitter type="Point" name="halo" resource_name="spark" max_particles_number="150" FPS="45" duration="-1">
+    <Number min="1" max="3"/><Life min="1000" max="2350"/>
+    <Speed min="80" max="185"/><SizeX min="7" max="19"/><SizeY min="7" max="19"/>
+    <Position x="0" y="0" z="0"/>
+  </Emitter>
+</PFX></Root>

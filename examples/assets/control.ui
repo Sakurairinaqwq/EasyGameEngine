@@ -1,0 +1,10 @@
+<Root>
+  <Application>
+    <Button name="pause" title="Pause" x="42" y="474" width="104" height="36"/>
+    <Button name="reset" title="Restart" x="158" y="474" width="104" height="36"/>
+    <Label name="speedLabel" title="Speed" x="299" y="474" width="70" height="36"/>
+    <Slider name="speed" x="380" y="474" width="157" height="36" value="0.5"/>
+    <Button name="particles" title="Particles: on" x="624" y="474" width="139" height="36"/>
+    <Button name="sound" title="Sound: off" x="775" y="474" width="142" height="36"/>
+  </Application>
+</Root>

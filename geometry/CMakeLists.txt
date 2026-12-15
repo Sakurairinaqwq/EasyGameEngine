@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(EGEGeometry LANGUAGES CXX)
+    include(CTest)
+    # For an isolated build only. The parent project supplies this target.
+    set(xml_dir "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/tinyxml2")
+    add_library(tinyxml2 STATIC "${xml_dir}/tinyxml2.cpp")
+    target_include_directories(tinyxml2 PUBLIC "${xml_dir}")
+endif()
+
+add_library(EGEGeometry STATIC src/GeometryFile.cpp src/GeometryXML.cpp)
+target_compile_features(EGEGeometry PUBLIC cxx_std_20)
+target_include_directories(EGEGeometry PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(EGEGeometry PRIVATE tinyxml2)
+
+if(BUILD_TESTING)
+    add_executable(EGEGeometryTests tests/GeometryTests.cpp)
+    target_link_libraries(EGEGeometryTests PRIVATE EGEGeometry)
+    add_test(NAME EGEGeometry.codec COMMAND EGEGeometryTests)
+endif()

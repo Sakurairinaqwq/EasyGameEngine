@@ -1,0 +1,202 @@
+caller	site	instruction	target	callee
+EGE::Vector3::operator*=(EGE::Transform3D const&)	0xb252b2	blx	0x6200c4	EGE::Quaternion::operator*=(EGE::Quaternion const&)
+EGE::Vector3::operator*=(EGE::Transform3D const&)	0xb252ba	blx	0x6200c4	EGE::Quaternion::operator*=(EGE::Quaternion const&)
+EGE::Vector3::operator*=(EGE::Quaternion const&)	0xb2523e	blx	0x6200c4	EGE::Quaternion::operator*=(EGE::Quaternion const&)
+EGE::Vector3::operator*=(EGE::Quaternion const&)	0xb25246	blx	0x6200c4	EGE::Quaternion::operator*=(EGE::Quaternion const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86ce8e	bl	0x9f3534	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86ce9e	blx	0x637bfc	__aeabi_ul2d
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86ceae	blx	0x637bfc	__aeabi_ul2d
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf10	blx	0x637c8c	EGEFramework::FFrameworkModule::InitNetworkModule(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf2c	bl	0xafe6cc	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf3c	blx	0x637c98	EGEFramework::FFrameworkModule::InitGraphicModule(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf50	bl	0xaea8ec	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf64	bl	0xaf9120	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf70	blx	0x61bee8	_Znwj
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf76	blx	0x637c38	EGEFramework::FSoundManager::FSoundManager()
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cf86	blx	0x637c44	EGEFramework::FSoundManager::Initialize()
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cfa8	blx	0x637ca4	EGEFramework::FFrameworkModule::InitGUIModule(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cfb8	blx	0x637cb0	EGEFramework::FFrameworkModule::InitScriptModule(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86cfee	blx	0x637cbc	EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d00a	bl	0x9f3534	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d024	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d048	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d074	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d098	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d0bc	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d0e0	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d104	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d128	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Initialize(EGEFramework::FInitModuleParameters const&)	0x86d14c	bl	0x9f39a0	?
+EGEFramework::FFrameworkModule::Tick(long, unsigned int)	0x86d200	blx	0x637cc8	EGEFramework::FResourceManager::Tick(long, unsigned int)
+EGEFramework::FFrameworkModule::Finalize()	0x86c29c	bl	0xaf90e4	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c2a2	bl	0xaf90e4	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c2b0	blx	0x637bd8	EGEFramework::FResourceManager::Finalize()
+EGEFramework::FFrameworkModule::Finalize()	0x86c2f0	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c304	bl	0x885750	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c316	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c31c	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c328	blx	0x637be4	EGEFramework::FGUIScriptFactory::Finalize()
+EGEFramework::FFrameworkModule::Finalize()	0x86c340	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c350	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c35e	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c364	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c390	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c3a0	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c3ae	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c3b4	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c3dc	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c3ec	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c3fa	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c400	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c428	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c438	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c446	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c44c	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c474	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c484	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c492	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c498	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c4c0	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c4d0	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c4de	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c4e4	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c50c	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c51c	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c52a	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c530	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c5aa	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c5ba	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c5c8	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c5ce	blx	0x621d20	__cxa_guard_release
+EGEFramework::FFrameworkModule::Finalize()	0x86c5f8	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::FFrameworkModule::Finalize()	0x86c608	bl	0x862c20	?
+EGEFramework::FFrameworkModule::Finalize()	0x86c616	blx	0x61bed0	__cxa_atexit
+EGEFramework::FFrameworkModule::Finalize()	0x86c61c	blx	0x621d20	__cxa_guard_release
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893b56	bl	0x862bb0	?
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893bb0	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893bb6	blx	0x63ad10	EGEFramework::FResourceAsyncLoader::FResourceAsyncLoader()
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893bc6	blx	0x63ad1c	EGEFramework::FResourceAsyncLoader::Initialize(unsigned int)
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893bde	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893be2	blx	0x63ad28	EGEFramework::FResourcePackageLoader::FResourcePackageLoader()
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893bf8	blx	0x63b1fc	EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FResourceManager::Initialize(EGEFramework::FInitModuleParameters const&)	0x893c06	bl	0x9f39a0	?
+EGEFramework::FResourceManager::InitGUIResourceSet(EGEFramework::FInitModuleParameters const&)	0x8923c8	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGUIResourceSet(EGEFramework::FInitModuleParameters const&)	0x8923ce	blx	0x63b070	EGEFramework::FGUIApplicationResourceSet::FGUIApplicationResourceSet()
+EGEFramework::FResourceManager::InitSoundResourceSet(EGEFramework::FInitModuleParameters const&)	0x893988	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitSoundResourceSet(EGEFramework::FInitModuleParameters const&)	0x89398e	blx	0x63b1c0	EGEFramework::FSoundResourceSet::FSoundResourceSet()
+EGEFramework::FResourceManager::InitScriptResourceSet(EGEFramework::FInitModuleParameters const&)	0x8939dc	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitScriptResourceSet(EGEFramework::FInitModuleParameters const&)	0x8939e2	blx	0x63b1cc	EGEFramework::FScriptResourceSet::FScriptResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f960	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f966	blx	0x63ad34	EGEFramework::FTexture2DResourceSet::FTexture2DResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f972	blx	0x63ad40	EGEFramework::FTexture2DResourceSet::Initialize(unsigned int)
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f9bc	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f9c2	blx	0x63ad4c	EGEFramework::FTextureCubeResourceSet::FTextureCubeResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f9f0	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88f9f6	blx	0x63ad58	EGEFramework::F2DSpriteResourceSet::F2DSpriteResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa26	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa2c	blx	0x63ad64	EGEFramework::FFontResourceSet::FFontResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa5a	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa60	blx	0x63ad70	EGEFramework::F2DSkinResourceSet::F2DSkinResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa8e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fa94	blx	0x63ad7c	EGEFramework::F2DMeshResourceSet::F2DMeshResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fac2	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fac8	blx	0x63ad88	EGEFramework::F2DMeshAniResourceSet::F2DMeshAniResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88faf6	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fafc	blx	0x63ad94	EGEFramework::F2DSkeletonBoneResourceSet::F2DSkeletonBoneResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb2a	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb30	blx	0x63ada0	EGEFramework::F2DSkeletonResourceSet::F2DSkeletonResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb5e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb64	blx	0x63adac	EGEFramework::F2DSkeletonAniResourceSet::F2DSkeletonAniResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb8e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fb94	blx	0x63adb8	EGEFramework::F2DModelResourceSet::F2DModelResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fbbe	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fbc4	blx	0x63adc4	EGEFramework::FCameraAnimationResourceSet::FCameraAnimationResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fbee	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fbf4	blx	0x63add0	EGEFramework::F3DMaterialResourceSet::F3DMaterialResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc1e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc24	blx	0x63addc	EGEFramework::F3DMeshResourceSet::F3DMeshResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc4e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc54	blx	0x63ade8	EGEFramework::F3DMeshAniResourceSet::F3DMeshAniResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc7e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fc84	blx	0x63adf4	EGEFramework::F3DSkeletonBoneResourceSet::F3DSkeletonBoneResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fcae	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fcb4	blx	0x63ae00	EGEFramework::F3DSkeletonResourceSet::F3DSkeletonResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fcde	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fce4	blx	0x63ae0c	EGEFramework::F3DSkeletonAniResourceSet::F3DSkeletonAniResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd0e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd14	blx	0x63ae18	EGEFramework::F3DModelResourceSet::F3DModelResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd3e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd44	blx	0x63ae24	EGEFramework::F3DSceneResourceSet::F3DSceneResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd6e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd74	blx	0x63ae30	EGEFramework::FGraphicParticlePlayerResourceSet::FGraphicParticlePlayerResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fd9e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fda4	blx	0x63ae3c	EGEFramework::FLightResourceSet::FLightResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fdce	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fdd4	blx	0x63ae48	EGEFramework::FDialogResourceSet::FDialogResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fdfe	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe04	blx	0x63ae54	EGEFramework::FTheaterResourceSet::FTheaterResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe2e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe34	blx	0x63ae60	EGEFramework::F2DAnimationResourceSet::F2DAnimationResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe5e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe64	blx	0x63ae6c	EGEFramework::F2DModelAniResourceSet::F2DModelAniResourceSet()
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe8e	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)	0x88fe94	blx	0x63ae78	EGEFramework::F3DModelAniResourceSet::F3DModelAniResourceSet()
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893a32	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893a38	blx	0x63b1d8	EGEFramework::FInterpolatorResourceSet::FInterpolatorResourceSet()
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893a74	blx	0x63b1e4	EGEFramework::FResourceManager::InitGraphicResourceSet(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893a82	blx	0x63b1f0	EGEFramework::FResourceManager::InitGUIResourceSet(EGEFramework::FInitModuleParameters const&)
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893aa0	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893aa6	blx	0x63b1c0	EGEFramework::FSoundResourceSet::FSoundResourceSet()
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893ad0	blx	0x61bee8	_Znwj
+EGEFramework::FResourceManager::InitInternalResourceSet(EGEFramework::FInitModuleParameters const&)	0x893ad6	blx	0x63b1cc	EGEFramework::FScriptResourceSet::FScriptResourceSet()
+EGEFramework::F2DAnimation::OnImport(EGE::ISerializableNode*)	0x910f10	blx	0x61c014	EGE::Platform::CompareString(wchar_t const*, wchar_t const*, EGE::_ubool)
+EGEFramework::F2DAnimation::OnImport(EGE::ISerializableNode*)	0x910fea	blx	0x61bf30	EGE::Platform::GlobalFree(void*)
+EGEFramework::F2DAnimation::OnImport(EGE::ISerializableNode*)	0x911048	blx	0x61bf30	EGE::Platform::GlobalFree(void*)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x92291e	blx	0x621d14	__cxa_guard_acquire
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922976	blx	0x61bed0	__cxa_atexit
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x92297e	blx	0x621d20	__cxa_guard_release
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922990	blx	0x61c008	EGE::Platform::StringLength(wchar_t const*)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x92299e	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x9229ac	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x9229c6	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x9229d8	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922a1a	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922a24	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922a4a	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922a62	blx	0x647658	EGEFramework::IF2DAnimationKeyFrameInfo::IF2DAnimationKeyFrameInfoFactory::HasRegisteredFunction(EGE::StringPtr<wchar_t, (EGE::_ENCODING)2>) const
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922a94	blx	0x61c008	EGE::Platform::StringLength(wchar_t const*)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922aa4	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922ab0	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922ac4	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922ad6	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922b0e	blx	0x61bf0c	EGE::Platform::GlobalAlloc(unsigned int)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922b18	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922b4c	blx	0x61bf24	__aeabi_memcpy
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922b5c	blx	0x647664	EGEFramework::IF2DAnimationKeyFrameInfo::CreateObject(EGE::StringPtr<wchar_t, (EGE::_ENCODING)2>)
+EGEFramework::F2DAnimationTrack::OnImportKeyFrameInfo(EGE::RefPtr<EGEFramework::IF2DAnimationKeyFrameInfo>&, EGE::ISerializableNode*)	0x922bc0	blx	0x61bf30	EGE::Platform::GlobalFree(void*)
+EGEGameKit::FGKModule::Initialize()	0x9e817e	blx	0x65e4f4	EGEGameKit::FGKDatabase::Initialize()
+EGEGameKit::FGKModule::Initialize()	0x9e818c	blx	0x65e500	EGEGameKit::FGKFactory::Initialize()
+EGEGameKit::FGKModule::Finalize()	0x9e800a	blx	0x621d14	__cxa_guard_acquire
+EGEGameKit::FGKModule::Finalize()	0x9e801a	bl	0x9e8a84	?
+EGEGameKit::FGKModule::Finalize()	0x9e8028	blx	0x61bed0	__cxa_atexit
+EGEGameKit::FGKModule::Finalize()	0x9e802e	blx	0x621d20	__cxa_guard_release
+EGEGameKit::FGKModule::Finalize()	0x9e8052	blx	0x621d14	__cxa_guard_acquire
+EGEGameKit::FGKModule::Finalize()	0x9e8064	bl	0x9e8a84	?
+EGEGameKit::FGKModule::Finalize()	0x9e8076	blx	0x61bed0	__cxa_atexit
+EGEGameKit::FGKModule::Finalize()	0x9e807e	blx	0x621d20	__cxa_guard_release
+EGEGameKit::FGKModule::Finalize()	0x9e80a2	blx	0x621d14	__cxa_guard_acquire
+EGEGameKit::FGKModule::Finalize()	0x9e80b4	bl	0x9e8a84	?
+EGEGameKit::FGKModule::Finalize()	0x9e80c6	blx	0x61bed0	__cxa_atexit
+EGEGameKit::FGKModule::Finalize()	0x9e80ce	blx	0x621d20	__cxa_guard_release
+EGE::ModuleManager::RegisterModule(EGE::IModule*, unsigned int)	0xa1ac56	blx	0x6642cc	EGE::Array<EGE::ModuleManager::ModuleInfo, unsigned int, EGE::Type2Key<EGE::ModuleManager::ModuleInfo, unsigned int> >::InsertAscending(EGE::ModuleManager::ModuleInfo const&)
+EGE::ModuleManager::ProcessDelayMessages()	0xa1b34e	blx	0x622980	EGE::Platform::EnterCriticalSection(void*)
+EGE::ModuleManager::ProcessDelayMessages()	0xa1b360	blx	0x628368	__umodsi3
+EGE::ModuleManager::ProcessDelayMessages()	0xa1b370	blx	0x62298c	EGE::Platform::LeaveCriticalSection(void*)
+EGE::ModuleManager::ProcessDelayMessages()	0xa1b38a	b.w	0xa7ec68	?
+EGE::ModuleManager::Tick(long, unsigned int)	0xa1a942	bl	0x9f39b4	?
+EGE::BinaryXMLFile::LoadFromStream(EGE::IStreamReader*)	0xa51080	blx	0x61bee8	_Znwj
+EGE::BinaryXMLFile::LoadFromStream(EGE::IStreamReader*)	0xa5109a	blx	0x66acc8	EGE::BinaryXMLStringTableReader::LoadFromStream(EGE::_ENCODING, EGE::IStreamReader*)
+EGE::BinaryXMLFile::LoadFromStream(EGE::IStreamReader*)	0xa510a8	blx	0x66ad88	EGE::BinaryXMLFile::LoadXMLAttributes(EGE::IStreamReader*)
+EGE::BinaryXMLFile::LoadFromStream(EGE::IStreamReader*)	0xa510b6	blx	0x66ad94	EGE::BinaryXMLFile::LoadXMLElements(EGE::IStreamReader*)
+EGE::GeometryFile::LoadFromBinary(EGE::IStreamReader*)	0xa54efa	blx	0x66b394	EGE::GeometryFile::CreateGeometryChunk(EGE::StringPtr<wchar_t, (EGE::_ENCODING)2>, EGE::Version const&)
+EGE::GeometryFile::LoadFromBinary(EGE::IStreamReader*)	0xa54f3c	blx	0x66b3a0	EGE::Array<EGE::RefPtr<EGE::IGeometryBaseChunk>, EGE::RefPtr<EGE::IGeometryBaseChunk>, EGE::Type2Key<EGE::RefPtr<EGE::IGeometryBaseChunk>, EGE::RefPtr<EGE::IGeometryBaseChunk> > >::Grow()

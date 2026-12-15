@@ -1,0 +1,9 @@
+<FGKActor>
+  <ActionList>
+    <Action tag="arrive">
+      <Behaviour name="AnimationPlayer" start_time="0" resource="orbit"/>
+      <Behaviour name="Transform" start_time="0" duration="750" delta_offset_y="-0.64"/>
+      <Behaviour name="SoundPlayer" start_time="750" resource="arrival"/>
+    </Action>
+  </ActionList>
+</FGKActor>
