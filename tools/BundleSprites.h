@@ -49,6 +49,19 @@ struct SpriteIndex {
         }
         return cells;
     }
+    std::map<std::string,F2DSprite> loadAvailable(const FResourceManager& r,const std::set<std::string>& names) const {
+        std::map<std::string,F2DSprite> cells;
+        for(const auto& name:names) {
+            auto it=paths.find(name);
+            if(it==paths.end()) continue; // Missing references were reported by available().
+            if(it->second.empty()) throw std::runtime_error("ambiguous sprite: "+name);
+            try { cells.emplace(name,F2DSprite::Load(r,it->second,name)); }
+            catch(const MissingResource& missing) {
+                if(r.onMissingOptional) r.onMissingOptional(missing.what()); else throw;
+            }
+        }
+        return cells;
+    }
 };
 inline Matrix3 frameAnimation(const XMLFile& doc,const GraphicCanvas& canvas,std::string_view selected={}) {
     auto* root=doc.RootElement();

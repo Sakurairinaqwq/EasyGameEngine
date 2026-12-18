@@ -7,14 +7,18 @@ target_include_directories(miniz PUBLIC miniz)
 add_library(cjson STATIC cjson/cJSON.c)
 target_include_directories(cjson PUBLIC cjson)
 target_compile_definitions(cjson PUBLIC CJSON_HIDE_SYMBOLS)
-file(GLOB lua_core CONFIGURE_DEPENDS lua/*.c)
-add_library(lua52 STATIC ${lua_core})
-target_include_directories(lua52 PUBLIC lua)
+add_library(lua55 STATIC
+    lua/lapi.c lua/lauxlib.c lua/lbaselib.c lua/lcode.c lua/lcorolib.c lua/lctype.c
+    lua/ldblib.c lua/ldebug.c lua/ldo.c lua/ldump.c lua/lfunc.c lua/lgc.c lua/linit.c
+    lua/liolib.c lua/llex.c lua/lmathlib.c lua/lmem.c lua/loadlib.c lua/lobject.c
+    lua/lopcodes.c lua/loslib.c lua/lparser.c lua/lstate.c lua/lstring.c lua/lstrlib.c
+    lua/ltable.c lua/ltablib.c lua/ltm.c lua/lundump.c lua/lutf8lib.c lua/lvm.c lua/lzio.c)
+target_include_directories(lua55 PUBLIC lua)
 add_library(ege_media STATIC codecs.c)
 target_include_directories(ege_media PUBLIC miniaudio stb)
 target_compile_definitions(ege_media PUBLIC MA_NO_ENCODING MA_NO_MP3 MA_NO_RESOURCE_MANAGER MA_NO_NODE_GRAPH MA_NO_ENGINE MA_NO_GENERATION)
 if(MSVC)
-  foreach(t IN ITEMS tinyxml2 miniz cjson lua52 ege_media)
+  foreach(t IN ITEMS tinyxml2 miniz cjson lua55 ege_media)
     target_compile_definitions(${t} PRIVATE _CRT_SECURE_NO_WARNINGS)
     target_compile_options(${t} PRIVATE /W0)
   endforeach()

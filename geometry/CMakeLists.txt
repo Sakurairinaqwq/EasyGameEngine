@@ -9,7 +9,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif()
 
 add_library(EGEGeometry STATIC src/GeometryFile.cpp src/GeometryXML.cpp)
-target_compile_features(EGEGeometry PUBLIC cxx_std_20)
+target_compile_features(EGEGeometry PUBLIC cxx_std_23)
 target_include_directories(EGEGeometry PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(EGEGeometry PRIVATE tinyxml2)
 

@@ -5,6 +5,7 @@ extern "C" {
 #include <lauxlib.h>
 #include <lualib.h>
 }
+static_assert(LUA_VERSION_RELEASE_NUM==50501, "Check the embedded Lua version and migration tests");
 namespace EGE {
 struct ScriptVM::Impl {
     lua_State* L=luaL_newstate();
@@ -29,7 +30,8 @@ ScriptVM::ScriptVM(ModuleManager* manager):impl_(std::make_unique<Impl>()) {
     auto* L=impl_->L;
     if(!L) throw std::bad_alloc();
     for (auto lib: {luaL_Reg{"_G",luaopen_base},luaL_Reg{LUA_MATHLIBNAME,luaopen_math},
-                    luaL_Reg{LUA_TABLIBNAME,luaopen_table},luaL_Reg{LUA_STRLIBNAME,luaopen_string}}) {
+                    luaL_Reg{LUA_TABLIBNAME,luaopen_table},luaL_Reg{LUA_STRLIBNAME,luaopen_string},
+                    luaL_Reg{LUA_UTF8LIBNAME,luaopen_utf8},luaL_Reg{LUA_COLIBNAME,luaopen_coroutine}}) {
         luaL_requiref(L,lib.name,lib.func,1); lua_pop(L,1);
     }
     for (const char* name:{"loadfile","dofile","load"}) {lua_pushnil(L);lua_setglobal(L,name);}
@@ -44,6 +46,7 @@ void ScriptVM::Load(std::string_view source,const std::string& file) {
 }
 double ScriptVM::Call(const std::string& function,std::span<const double> args) {
     auto* L=impl_->L;
+    if(function.empty() || function.contains('\0')) throw std::invalid_argument("invalid Lua function name");
     if (args.size()>128 || !lua_checkstack(L,int(args.size()+2))) throw std::length_error("Lua argument count");
     lua_getglobal(L,function.c_str());
     for(auto value:args) lua_pushnumber(L,value);

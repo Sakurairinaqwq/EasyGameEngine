@@ -185,6 +185,22 @@ F3DModel F3DModel::Load(const FResourceManager& res,std::string_view path) {
     if(result.meshes.empty()) throw std::runtime_error("empty model");
     return result;
 }
+bool F3DModel::LoadAction(const FResourceManager& res,std::string_view owner,std::string_view tag) {
+    if(actions.contains(std::string(tag))) return true;
+    if(skeleton.empty()) throw std::runtime_error("external model action requires a skeleton: "+std::string(tag));
+    auto path=res.Resolve(owner,tag,".3dsan");
+    auto rigFile=res.XML(skeleton),file=res.XML(path);
+    auto& section=root(*file,{"sklani","F3DSkeletonAni"});
+    Action clip;
+    clip.path=path;
+    clip.loop=section.Attribute("mode","repeat")!=nullptr;
+    clip.rig=F3DSkeleton::Load(*rigFile,file.get());
+    float last=0;
+    for(auto& bone:clip.rig.bones) if(!bone.keys.empty()) last=std::max(last,bone.keys.back().time);
+    clip.duration=section.FloatAttribute("duration",last);
+    if(!std::isfinite(clip.duration) || clip.duration<0) throw std::runtime_error("invalid external model action: "+std::string(tag));
+    return actions.emplace(std::string(tag),std::move(clip)).second;
+}
 std::vector<F3DMesh> F3DModel::Sample(std::string_view action,float milliseconds) const {
     if(!std::isfinite(milliseconds) || milliseconds<0) throw std::invalid_argument("invalid animation time");
     const auto& clip=actions.at(std::string(action));

@@ -5,6 +5,9 @@
 #include <stdexcept>
 #include <thread>
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #include <windowsx.h>
 #endif
@@ -116,7 +119,7 @@ public:
             canvas.DrawTextRun(*font,U"01  /  Crystal",42,122,27,0xffe6f0f5);
             canvas.DrawTextRun(*font,U"48 triangles   /   144 vertices",42,150,17,0xff8daec3);
             canvas.DrawTextRun(*font,U"Space   Pause      R   Restart      Left / Right   Rotate",42,431,16,0xffa9bed0);
-            canvas.DrawTextRun(*font,U"CPU   /   960 x 540",782,431,16,0xffa9bed0);
+            canvas.DrawTextRun(*font,U"Vulkan   /   960 x 540",765,431,16,0xffa9bed0);
         }
         framework.gui.Render(canvas,font.get());
     }
@@ -136,6 +139,7 @@ private:
 };
 #ifdef _WIN32
 LRESULT CALLBACK windowProc(HWND hwnd,UINT msg,WPARAM wp,LPARAM lp) {
+    if(msg==WM_CLOSE) {PostQuitMessage(0);return 0;}
     if(msg==WM_DESTROY) {PostQuitMessage(0);return 0;}
     if(msg==WM_ERASEBKGND) return 1;
     return DefWindowProcW(hwnd,msg,wp,lp);
@@ -150,10 +154,9 @@ void run(Preview& app,int frames) {
     HWND hwnd=CreateWindowW(window.lpszClassName,L"EasyGameEngine | Desktop preview",WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,window.hInstance,nullptr);
     if(!hwnd) throw std::runtime_error("create window");
+    const std::unique_ptr<HWND__,decltype(&DestroyWindow)> ownedWindow(hwnd,DestroyWindow);
+    VulkanPresenter presenter(hwnd,W,H);
     ShowWindow(hwnd,SW_SHOW);
-    BITMAPINFO bmp{};
-    bmp.bmiHeader.biSize=sizeof(BITMAPINFOHEADER); bmp.bmiHeader.biWidth=W; bmp.bmiHeader.biHeight=-H;
-    bmp.bmiHeader.biPlanes=1;bmp.bmiHeader.biBitCount=32;bmp.bmiHeader.biCompression=BI_RGB;
     using Clock=std::chrono::steady_clock;
     auto last=Clock::now();
     for(int frame=0;frames<=0 || frame<frames;++frame) {
@@ -176,6 +179,12 @@ void run(Preview& app,int frames) {
                 if(e.type==PointerUp) ReleaseCapture();
                 break;
             }
+            case WM_SIZE:
+                if(msg.wParam!=SIZE_MINIMIZED) {
+                    const int width=LOWORD(msg.lParam),height=HIWORD(msg.lParam);
+                    if(width>0 && height>0) presenter.Resize(width,height);
+                }
+                TranslateMessage(&msg);DispatchMessageW(&msg);continue;
             default:TranslateMessage(&msg); DispatchMessageW(&msg);continue;
             }
             app.engine.modules.ProcessEvent(e);
@@ -185,16 +194,15 @@ void run(Preview& app,int frames) {
             Events::EventBase e{focused?Events::Type::FocusGained:Events::Type::FocusLost};app.engine.modules.ProcessEvent(e);
         }
         if(app.engine.input->Pressed(VK_ESCAPE)) break;
+        if(IsIconic(hwnd)) {WaitMessage();last=Clock::now();continue;}
         auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(now-last);
         last+=ms;
         app.update(std::uint32_t(std::min<std::int64_t>(100,ms.count())));app.render();
-        RECT rc{};GetClientRect(hwnd,&rc);
-        HDC dc=GetDC(hwnd);
-        StretchDIBits(dc,0,0,rc.right,rc.bottom,0,0,W,H,app.canvas.Pixels().data(),&bmp,DIB_RGB_COLORS,SRCCOPY);
-        ReleaseDC(hwnd,dc);
+        presenter.Present(app.canvas);
         std::this_thread::sleep_until(now+std::chrono::milliseconds(16));
     }
-    DestroyWindow(hwnd);
+    std::cout<<"Vulkan presented="<<presenter.FramesPresented()<<" draw_calls="<<app.canvas.Stats().drawCalls
+             <<" readbacks="<<app.canvas.Stats().readbacks<<'\n';
 }
 #endif
 }
@@ -205,6 +213,8 @@ int main(int argc,char** argv) try {
     if(GetModuleFileNameW(nullptr,executable,32768)) folder=fs::path(executable).parent_path();
 #endif
     Preview app(folder/"assets");
+    const auto version=app.canvas.VulkanVersion();
+    std::cout<<"Vulkan "<<(version>>22)<<'.'<<((version>>12)&1023)<<'.'<<(version&4095)<<" | "<<app.canvas.DeviceName()<<'\n';
     if(argc>=2 && std::string_view(argv[1])=="--headless") {
         int count=argc>3?std::stoi(argv[3]):90;
         if(count<1 || count>36000) throw std::invalid_argument("frame count must be in [1, 36000]");

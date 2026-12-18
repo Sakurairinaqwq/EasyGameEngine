@@ -57,14 +57,16 @@ std::string MarkupText(ByteView bytes) {
 std::unique_ptr<XMLFile> ParseXML(ByteView bytes) {
     auto text=MarkupText(bytes);
     auto doc=std::make_unique<XMLFile>();
-    if (doc->Parse(text.data(),text.size())!=tinyxml2::XML_SUCCESS || !doc->RootElement() || doc->RootElement()->NextSiblingElement())
+    if(doc->Parse(text.data(),text.size())!=tinyxml2::XML_SUCCESS)
         throw std::runtime_error(std::string("invalid XML: ")+doc->ErrorStr());
+    if(!doc->RootElement() || doc->RootElement()->NextSiblingElement())
+        throw std::runtime_error("invalid XML: expected exactly one root element");
     return doc;
 }
 JSONFile JSONFile::Parse(std::string_view text) {
     if(text.find('\0')!=text.npos) throw std::runtime_error("invalid JSON");
     JSONFile result;
-    // cJSON 1.7.10 has a process-global parse error location.
+    // cJSON writes a process-global parse error location even when returning an end pointer.
     static std::mutex parseLock;
     std::lock_guard guard(parseLock);
     result.root_.reset(cJSON_ParseWithOpts(std::string(text).c_str(),nullptr,true),cJSON_Delete);

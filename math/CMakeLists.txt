@@ -37,7 +37,7 @@ add_library(EGEMath STATIC
     src/Ratio.cpp
 )
 target_include_directories(EGEMath PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
-target_compile_features(EGEMath PUBLIC cxx_std_20)
+target_compile_features(EGEMath PUBLIC cxx_std_23)
 if(MSVC)
     target_compile_options(EGEMath PRIVATE /utf-8 /permissive- /fp:precise)
 endif()

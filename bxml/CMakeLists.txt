@@ -5,7 +5,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif()
 
 add_library(EGEBinaryXML STATIC src/BinaryXMLFile.cpp src/Encode.cpp)
-target_compile_features(EGEBinaryXML PUBLIC cxx_std_20)
+target_compile_features(EGEBinaryXML PUBLIC cxx_std_23)
 target_include_directories(EGEBinaryXML PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 if(BUILD_TESTING)

@@ -1,10 +1,14 @@
 param(
     [ValidateSet('Release','Debug','RelWithDebInfo')][string]$Config='Release',
+    [switch]$StableCxx,
+    [switch]$WindowTest,
+    [string]$TestBundle='',
     [switch]$Run
 )
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $build=Join-Path $root "build\$Config"
+if($StableCxx){$build=Join-Path $root "build\$Config-cxx23"}
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 if (!(Get-Command cl.exe -ErrorAction SilentlyContinue) -or $env:VSCMD_ARG_TGT_ARCH -ne 'x64') {
     if (!(Test-Path $vswhere)) {throw 'Visual Studio Build Tools with Desktop development with C++ are required.'}
@@ -18,7 +22,9 @@ if (!(Get-Command cl.exe -ErrorAction SilentlyContinue) -or $env:VSCMD_ARG_TGT_A
     }
 }
 $env:VSLANG='1033'
-& cmake -S $root -B $build -G Ninja "-DCMAKE_BUILD_TYPE=$Config" -DBUILD_TESTING=ON
+$options=@("-DCMAKE_BUILD_TYPE=$Config",'-DBUILD_TESTING=ON',"-DEGE_LATEST_CXX=$(!$StableCxx)",
+           "-DEGE_TEST_VULKAN_WINDOW=$([bool]$WindowTest)","-DEGE_TEST_BUNDLE=$TestBundle")
+& cmake -S $root -B $build -G Ninja @options
 if ($LASTEXITCODE) {throw 'CMake configure failed'}
 & cmake --build $build --parallel 6
 if ($LASTEXITCODE) {throw 'Build failed'}

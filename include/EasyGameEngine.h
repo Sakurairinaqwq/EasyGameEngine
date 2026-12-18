@@ -5,8 +5,10 @@
 #include <EGE/Services.h>
 #include <EGE/Animation.h>
 #include <EGE/Framework.h>
+#include <EGE/Dialogue.h>
 #include <EGE/GameKit.h>
 #include <EGE/Tracks.h>
+#include <EGE/Vulkan.h>
 
 namespace EGE {
 // A desktop composition of the recovered layers. Priorities are local defaults.

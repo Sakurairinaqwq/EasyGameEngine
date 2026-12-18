@@ -1,4 +1,5 @@
 #include <EasyGameEngine.h>
+static_assert(TINYXML2_MAJOR_VERSION==11 && TINYXML2_MINOR_VERSION==0 && TINYXML2_PATCH_VERSION==0);
 #include <miniz.h>
 #include <algorithm>
 #include <array>
@@ -208,6 +209,21 @@ void services(FResourceManager& res) {
     engine.modules.RegisterObserver([&](auto& m){posted=m.id==1100 && m.text=="arrive";});
     CHECK(engine.modules.PowerOn());
     engine.script.Load(res.Text("preview.lua"));engine.script.Call("restart");CHECK(!posted);engine.modules.Advance(16);CHECK(posted);
+    engine.script.Load("function lua55_integer_semantics() return _VERSION == 'Lua 5.5' and math.type(7) == 'integer' and 7 // 2 end");
+    CHECK(engine.script.Call("lua55_integer_semantics")==3);
+    engine.script.Load(R"(
+        function utf8_coroutine()
+            local co = coroutine.create(function() return utf8.len('引擎') end)
+            local ok, length = coroutine.resume(co)
+            assert(ok and io == nil and os == nil and load == nil and dofile == nil)
+            return length
+        end
+    )");
+    CHECK(engine.script.Call("utf8_coroutine")==2);
+    rejects([&]{engine.script.Call(std::string("heading\0ignored",15));});
+    rejects([&]{engine.script.Load("\x1bLua");});
+    res.storage.MountMemory({{"invalid.xml",Bytes{'<','a','/','>','<','b','/','>'}}});
+    rejects([&]{res.XML("invalid.xml");});
     rejects([&]{engine.script.Load("bad(");});rejects([&]{engine.script.Call("missing");});
     CHECK(engine.script.Call("heading",std::array{0.0})==0);
     auto& ui=engine.framework->gui; ui=FGUIApplication::Load(*res.XML("control.ui"));int count=0;

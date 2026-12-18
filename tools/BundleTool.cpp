@@ -27,7 +27,9 @@ std::string extension(std::string_view path) {
 struct Totals {
     size_t bytes=0,vertices=0,triangles=0,sprites=0,webp=0,tracks=0,keys=0,bones=0,widgets=0,emitters=0,uiRefs=0;
     size_t modelActions=0,attachments=0,external=0,grids=0,slices=0,textureTasks=0,spriteEmitters=0;
-    size_t activeEffects=0,noSpriteEffects=0,animatedSamples=0,hidden=0;
+    size_t activeEffects=0,noSpriteEffects=0,animatedSamples=0,hidden=0,geometryEmitters=0;
+    size_t animationEmitters=0,emptyEmitters=0,unsupportedParticleFeatures=0;
+    size_t pages=0,events=0,waits=0,triggers=0;
 };
 enum class Result { Loaded, Partial, Empty, XmlOnly, Skipped, Failed };
 using Count=std::array<size_t,6>;
@@ -40,7 +42,7 @@ std::string firstAction(const XMLFile& doc) {
     }
     throw std::runtime_error("no action name");
 }
-Result validate(const FResourceManager& r,const std::string& path,const std::string& ext,Totals& t,const bundle::SpriteIndex& index) {
+Result validate(const FResourceManager& r,const std::string& path,const std::string& ext,Totals& t,const bundle::SpriteIndex& index,std::set<std::string>& issues) {
     auto data=r.storage.Read(path);
     t.bytes+=data->size();
     if(ext==".3dmsh") {
@@ -76,6 +78,7 @@ Result validate(const FResourceManager& r,const std::string& path,const std::str
                 }
             }
             GraphicCanvas test(384,384);ani.Tick(100);ani.RenderOverlay(test,cells,bundle::frameAnimation(*doc,test));
+            test.Flush();
         }
     } else if(ext==".3dskl") {
         auto rig=F3DSkeleton::Load(*r.XML(path));
@@ -121,17 +124,59 @@ Result validate(const FResourceManager& r,const std::string& path,const std::str
         auto* root=doc->RootElement();
         if(!root->FirstChildElement() && (std::string_view(root->Name())=="Root" || std::string_view(root->Name())=="root")) return Result::Empty;
         FGKActorRes::Load(*doc);
+    } else if(ext==".dlg") {
+        auto dialog=FDialog::Load(r,path);
+        if(!dialog.UI().empty()) {
+            try {r.Resolve(path,dialog.UI(),".ui");}
+            catch(const MissingResource& e) {r.onMissingOptional(e.what());}
+        }
+        dialog.Play();dialog.Tick(16);
+        t.pages+=dialog.Pages().size();
+        for(const auto& page:dialog.Pages()) {
+            t.events+=page.events.size();
+            for(const auto& event:page.events) if(event.type=="waitui") ++t.waits;
+        }
+    } else if(ext==".sdg") {
+        auto script=FDialogScript::Load(r,path);
+        if(script.Triggers().empty()) return Result::Empty;
+        t.triggers+=script.Triggers().size();
+        for(auto result:{FDialogScript::Outcome::Win,FDialogScript::Outcome::Lose})
+            script.Evaluate(10000,500,result,.75);
     } else if(ext==".package") {
         if(!BinaryXMLFile::IsBinaryXML(*data) && std::find(data->begin(),data->end(),0)!=data->end()) return Result::Skipped;
         auto tasks=r.LoadPackageFileInBackground(path).get();
         for(auto& task:tasks) if(task.type==14) ++t.uiRefs;
     } else if(ext==".pfx") {
-        auto p=FGraphicParticlePlayer::Load(*r.XML(path));p.Tick(16);t.emitters+=p.EmitterCount();
+        auto p=FGraphicParticlePlayer::Load(r,path);p.Tick(16);t.emitters+=p.EmitterCount();
         if(!p.EmitterCount()) return Result::Empty;
         t.spriteEmitters+=p.SpriteEmitterCount();
+        t.geometryEmitters+=p.GeometryEmitterCount();
+        t.animationEmitters+=p.AnimationEmitterCount();t.emptyEmitters+=p.EmptyEmitterCount();
+        p.ValidateResources(r,path);
+        auto unsupported=p.UnsupportedFeatures();t.unsupportedParticleFeatures+=unsupported.size();
+        std::set<std::string> spriteNames;
+        for(const auto& name:p.SpriteNames()) {index.available(r,name);spriteNames.insert(name);}
+        const auto spriteCells=index.loadAvailable(r,spriteNames);
+        GraphicCanvas test(640,360);test.Clear(0);
+        p.RenderOverlay(test,{320,180},spriteCells);
+        if(p.GeometryEmitterCount() || p.BillboardEmitterCount()) {
+            const Vector3 eye{0,-20,10},target{0,0,0},worldUp{0,0,1};
+            const auto forward=(target-eye).Normalize();
+            FGraphicParticleCamera camera;
+            camera.position=eye;camera.right=Vector3::Cross(forward,worldUp).Normalize();
+            camera.up=Vector3::Cross(camera.right,forward).Normalize();
+            camera.viewProjection=Matrix4::CreateLookAtRH(eye,target,worldUp)*
+                Matrix4::CreatePerspectiveFovRH(.7f,640.f/360.f,.1f,1000.f);
+            p.Render3D(r,test,camera,spriteCells);
+        }
+        test.Flush();
         if(!p.SpriteEmitterCount()) ++t.noSpriteEffects;
         if(p.Count()) ++t.activeEffects;
-        for(auto& name:p.SpriteNames()) index.available(r,name);
+        if(!unsupported.empty()) {
+            std::string detail="unsupported particle features="+std::to_string(unsupported.size());
+            for(size_t i=0;i<std::min<size_t>(3,unsupported.size());++i) detail+="; "+unsupported[i];
+            issues.emplace(std::move(detail));return Result::Partial;
+        }
     } else if(ext==".ui") {
         auto app=FGUIApplication::Load(*r.XML(path));app.Layout(1280,720);t.widgets+=app.WidgetCount();
         for(auto& widget:app.Widgets()) for(auto& layer:widget.layers) {
@@ -139,8 +184,15 @@ Result validate(const FResourceManager& r,const std::string& path,const std::str
             if(layer.resource.empty() || layer.kind==Kind::Text) continue;
             try {
                 if(layer.kind==Kind::Grid) r.Resolve(path,layer.resource,".xml");
-                else if(layer.kind==Kind::Particle) r.Resolve(path,layer.resource,".pfx");
-                else index.available(r,layer.resource);
+                else if(layer.kind==Kind::Particle) {
+                    auto particlePath=r.Resolve(path,layer.resource,".pfx");
+                    auto player=FGraphicParticlePlayer::Load(r,particlePath);
+                    player.ValidateResources(r,particlePath);
+                    for(const auto& feature:player.UnsupportedFeatures()) issues.emplace("particle "+feature);
+                    if(player.GeometryEmitterCount() || player.BillboardEmitterCount())
+                        issues.emplace("GUI particle 3D emitters require a host camera/render pass");
+                    for(const auto& name:player.SpriteNames()) index.available(r,name);
+                } else index.available(r,layer.resource);
             } catch(const MissingResource& e) {r.onMissingOptional(e.what());}
         }
     } else if(ext==".cam") {
@@ -178,8 +230,36 @@ Result validate(const FResourceManager& r,const std::string& path,const std::str
             auto grid=FGUIGrid::Load(*doc);
             ++t.grids;t.slices+=grid.cells.size();
             for(auto& cell:grid.cells) index.available(r,cell);
-        } else if(ext==".xml" && root->FirstChildElement("PFX")) {
-            auto p=FGraphicParticlePlayer::Load(*doc);p.Tick(16);t.emitters+=p.EmitterCount();
+        } else if(ext==".xml" && (root->FirstChildElement("PFX") || root->FirstChildElement("Particle") || root->FirstChildElement("particle") ||
+                                   std::string_view(root->Name())=="PFX" || std::string_view(root->Name())=="Particle" || std::string_view(root->Name())=="particle")) {
+            auto p=FGraphicParticlePlayer::Load(r,path);p.Tick(16);t.emitters+=p.EmitterCount();
+            t.spriteEmitters+=p.SpriteEmitterCount();t.geometryEmitters+=p.GeometryEmitterCount();
+            t.animationEmitters+=p.AnimationEmitterCount();t.emptyEmitters+=p.EmptyEmitterCount();
+            p.ValidateResources(r,path);
+            auto unsupported=p.UnsupportedFeatures();t.unsupportedParticleFeatures+=unsupported.size();
+            std::set<std::string> spriteNames;
+            for(const auto& name:p.SpriteNames()) {index.available(r,name);spriteNames.insert(name);}
+            const auto spriteCells=index.loadAvailable(r,spriteNames);
+            GraphicCanvas test(640,360);test.Clear(0);
+            p.RenderOverlay(test,{320,180},spriteCells);
+            if(p.GeometryEmitterCount() || p.BillboardEmitterCount()) {
+                const Vector3 eye{0,-20,10},target{0,0,0},worldUp{0,0,1};
+                const auto forward=(target-eye).Normalize();
+                FGraphicParticleCamera camera;
+                camera.position=eye;camera.right=Vector3::Cross(forward,worldUp).Normalize();
+                camera.up=Vector3::Cross(camera.right,forward).Normalize();
+                camera.viewProjection=Matrix4::CreateLookAtRH(eye,target,worldUp)*
+                    Matrix4::CreatePerspectiveFovRH(.7f,640.f/360.f,.1f,1000.f);
+                p.Render3D(r,test,camera,spriteCells);
+            }
+            test.Flush();
+            if(!p.SpriteEmitterCount()) ++t.noSpriteEffects;
+            if(p.Count()) ++t.activeEffects;
+            if(!unsupported.empty()) {
+                std::string detail="unsupported particle features="+std::to_string(unsupported.size());
+                for(size_t i=0;i<std::min<size_t>(3,unsupported.size());++i) detail+="; "+unsupported[i];
+                issues.emplace(std::move(detail));return Result::Partial;
+            }
         } else return Result::XmlOnly;
     }
     return Result::Loaded;
@@ -195,7 +275,7 @@ int check(FResourceManager& r,const std::vector<std::string>& files) {
     for(auto& path:files) {
         auto ext=extension(path);issues.clear();Result status=Result::Failed;
         try {
-            status=validate(r,path,ext,t,index);
+            status=validate(r,path,ext,t,index,issues);
             if(status==Result::Loaded && !issues.empty()) status=Result::Partial;
         } catch(const std::exception& e) {issues.insert(e.what());}
         for(auto& issue:issues) std::cerr<<(status==Result::Partial?"partial":"failed")<<'\t'<<path<<'\t'<<issue<<'\n';
@@ -215,7 +295,10 @@ int check(FResourceManager& r,const std::vector<std::string>& files) {
     std::cerr<<"model_actions="<<t.modelActions<<" pose_samples="<<t.animatedSamples<<" attachments="<<t.attachments
              <<" external="<<t.external<<" hidden="<<t.hidden<<" grids="<<t.grids<<" slices="<<t.slices
              <<" texture_tasks="<<t.textureTasks<<" sprite_emitters="<<t.spriteEmitters
-             <<" active_at_16ms="<<t.activeEffects<<" nonempty_without_sprites="<<t.noSpriteEffects<<'\n';
+             <<" animation_emitters="<<t.animationEmitters<<" empty_emitters="<<t.emptyEmitters
+             <<" active_at_16ms="<<t.activeEffects<<" nonempty_without_sprites="<<t.noSpriteEffects
+             <<" geometry_emitters="<<t.geometryEmitters<<" unsupported_particle_features="<<t.unsupportedParticleFeatures<<'\n';
+    std::cerr<<"dialog_pages="<<t.pages<<" events="<<t.events<<" waitui="<<t.waits<<" chat_triggers="<<t.triggers<<'\n';
     return total[size_t(Result::Failed)]?1:0;
 }
 void drawScene(GraphicCanvas& canvas,F3DScene& scene) {
@@ -276,10 +359,21 @@ void preview(FResourceManager& res,const std::string& path,const fs::path& outpu
     } else if(ext==".ui") {
         bundle::drawInterface(res,path,index,canvas);
     } else if(ext==".pfx") {
-        auto p=FGraphicParticlePlayer::Load(*res.XML(path));p.Tick(250);
-        auto sprites=p.SpriteNames();
-        p.RenderOverlay(canvas,{640,360},index.load(res,{sprites.begin(),sprites.end()}));
-        std::cout<<"emitters="<<p.EmitterCount()<<" live="<<p.Count()<<'\n';
+        auto p=FGraphicParticlePlayer::Load(res,path);p.Tick(ms?ms:250);
+        const auto spriteNames=p.SpriteNames();
+        const std::set<std::string> names(spriteNames.begin(),spriteNames.end());
+        const auto spriteCells=index.load(res,names);
+        p.RenderOverlay(canvas,{640,360},spriteCells);
+        if(p.GeometryEmitterCount() || p.BillboardEmitterCount()) {
+            const Vector3 eye{0,-20,10},target{0,0,0},worldUp{0,0,1};
+            const auto forward=(target-eye).Normalize();
+            FGraphicParticleCamera camera;
+            camera.position=eye;camera.right=Vector3::Cross(forward,worldUp).Normalize();
+            camera.up=Vector3::Cross(camera.right,forward).Normalize();
+            camera.viewProjection=Matrix4::CreateLookAtRH(eye,target,worldUp)*
+                Matrix4::CreatePerspectiveFovRH(.7f,float(canvas.Width())/canvas.Height(),.1f,1000.f);
+            p.Render3D(res,canvas,camera,spriteCells);
+        }
     } else if(ext==".spr") {
         auto sprite=F2DSprite::Load(res,path);
         float scale=std::min(1120.f/sprite.size.x,640.f/sprite.size.y);
@@ -305,10 +399,13 @@ void preview(FResourceManager& res,const std::string& path,const fs::path& outpu
             std::cout<<"camera="<<track.name<<" ms="<<ms<<'\n';
         } else drawScene(canvas,scene);
     }
-    auto changed=std::count_if(canvas.Pixels().begin(),canvas.Pixels().end(),[&](Pixel p){return p!=background;});
+    const auto pixels=canvas.Pixels();
+    auto changed=std::count_if(pixels.begin(),pixels.end(),[&](Pixel p){return p!=background;});
     if(!changed) throw std::runtime_error("empty preview");
     canvas.SavePNG(output);
-    std::cout<<path<<": "<<changed<<" painted pixels\n";
+    const auto stats=canvas.Stats();
+    std::cout<<path<<": "<<changed<<" painted pixels | "<<canvas.DeviceName()<<" draws="<<stats.drawCalls
+             <<" uploads="<<stats.uploads<<" readbacks="<<stats.readbacks<<'\n';
 }
 }
 #ifdef _WIN32

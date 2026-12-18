@@ -40,6 +40,7 @@ struct F3DModel {
     // Return a posed copy. Repeated samples never deform the bind mesh in place.
     std::vector<F3DMesh> Sample(std::string_view action,float milliseconds) const;
     static F3DModel Load(const FResourceManager& res,std::string_view path);
+    bool LoadAction(const FResourceManager&,std::string_view owner,std::string_view tag);
 };
 class F3DScene {
 public:
@@ -47,18 +48,40 @@ public:
     static F3DScene Load(const FResourceManager&,std::string_view path);
     void Render(EGE::GraphicCanvas&,const EGE::Matrix4& viewProjection) const;
 };
+struct FGraphicParticleCamera {
+    EGE::Matrix4 viewProjection=EGE::Matrix4::cIdentity;
+    EGE::Vector3 position{0,0,0};
+    EGE::Vector3 right{1,0,0},up{0,0,1};
+};
 class FGraphicParticlePlayer {
 public:
+    FGraphicParticlePlayer();
     static FGraphicParticlePlayer Load(const EGE::XMLFile& doc,std::uint32_t seed=1);
+    static FGraphicParticlePlayer Load(const FResourceManager&,std::string_view path,std::uint32_t seed=1);
+    void ClearRenderCache();
     void Tick(std::uint32_t ms);
     void RenderOverlay(EGE::GraphicCanvas&,EGE::Vector2 origin,const std::map<std::string,F2DSprite>& cells) const;
     void RenderTransformed(EGE::GraphicCanvas&,const EGE::Matrix3&,const std::map<std::string,F2DSprite>& cells) const;
+    void Render3D(const FResourceManager&,EGE::GraphicCanvas&,const EGE::Matrix4&) const;
+    // World-space sprite emitters need both their atlas cells and the host camera basis.
+    void Render3D(const FResourceManager&,EGE::GraphicCanvas&,const FGraphicParticleCamera&,
+                  const std::map<std::string,F2DSprite>& spriteCells) const;
+    void ValidateResources(const FResourceManager&,std::string_view owner={}) const;
+    std::vector<std::string> UnsupportedFeatures() const;
     std::size_t Count() const;
     std::size_t EmitterCount() const { return emitters_.size(); }
     std::size_t SpriteEmitterCount() const;
+    std::size_t BillboardEmitterCount() const;
+    std::size_t GeometryEmitterCount() const;
+    std::size_t AnimationEmitterCount() const;
+    std::size_t EmptyEmitterCount() const;
     std::vector<std::string> SpriteNames() const;
 private:
+    struct RenderCache;
+    enum class Kind {Sprite,Animation,Model,Mesh,Empty};
     struct Range { float low=0,high=0; };
+    struct ActionKey {float time=0,blend=0;std::string name;};
+    struct VisibilityKey {float time=0;bool visible=false;std::string name;};
     struct Track {
         struct Key { float t; EGE::Vector3 value; };
         std::vector<Key> keys;
@@ -67,26 +90,37 @@ private:
         EGE::Vector3 Sample(float age,float fraction,EGE::Vector3 fallback) const;
     };
     struct Particle {
-        EGE::Vector2 position,velocity,size;
-        float life,age,rotation=0,spin=0;
+        EGE::Vector3 position{0,0,0},velocity{0,0,0},size{1,1,1},rotation{0,0,0},spin{0,0,0};
+        float life=-1,age=0;
         EGE::Pixel color=0xffffffff;
     };
     struct Emitter {
-        std::string name,shape,direction;
-        EGE::Vector2 position{0,0};
-        int maxCount=4096,fps=0; // FPS is used only by the original desktop Point format.
+        Kind kind=Kind::Sprite;
+        std::string name,shape,direction,animation,renderType,blendState,depthState,mask,baseEffect;
+        EGE::Vector3 position3{0,0,0},direction3{1,0,0},rotationAxis{0,0,0};
+        int maxCount=4096,fps=0;
         double duration=-1,clock=0,next=0;
-        float accumulated=0,angle=0,gravity=0;
-        Range speed,life,count,x,y,interval,spreadX,spreadY,cone,rotation,spin;
-        bool sprite=true,scaleSame=false,faceDirection=false;
+        float accumulated=0,angle=0,coneDirection=0,gravity=0,damping=0,percentDamping=0,distance=0,streakLength=0;
+        EGE::Vector2 uvSpeed{0,0},uvScale{1,1};
+        Range speed,life,count,x,y,z,interval,spreadX,spreadY,spreadZ,cone;
+        Range rotationX,rotationY,rotationZ,spinX,spinY,spinZ;
+        bool scaleSame=false,colorAllRandom=false,faceDirection=false,attach=false,attachX=false,attachY=false,attachZ=false,
+             attachRotation=false,maskVisible=false,alphaMask=false,manualDepth=false,axialCurrentDirection=false;
         EGE::Pixel colorMin=0xffffffff,colorMax=0xffffffff;
         Track alpha,tint,translation,turn,scale;
+        std::vector<ActionKey> actions;
+        std::vector<VisibilityKey> visibility;
+        std::vector<std::string> unsupported;
+        std::optional<EGEFramework::F2DAnimation> animationPlayer;
+        std::map<std::string,F2DSprite> animationCells;
         std::vector<Particle> particles;
     };
     static Emitter ReadEmitter(const EGE::XMLElement&);
     void Advance(Emitter&,std::uint32_t ms);
     EGE::Pixel tint_=0xffffffff;
     std::mt19937 random_;
+    std::string owner_;
+    std::shared_ptr<RenderCache> renderCache_;
     std::vector<Emitter> emitters_;
 };
 struct FGUIGrid {
